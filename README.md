@@ -11,7 +11,7 @@ I design and build APIs and backend services with **Node.js** and **C#/.NET**, t
 - **Backend Development**: REST APIs with Node.js and Express, C#/.NET services, and MongoDB and MySQL data layers
 - **Cloud on Azure**: Container Apps, Web Apps, Function Apps, Application Insights, Azure OpenAI and AI Foundry
 - **Infrastructure as Code**: repeatable environments provisioned with Bicep
-- **CI/CD Automation**: Azure DevOps pipelines that make deployment simple and consistent
+- **CI/CD Automation**: Azure DevOps pipelines that build, test, scan and deploy with minimal manual effort
 - **DevSecOps**: Trivy container image vulnerability scanning with emailed reports, and SonarQube code quality gates
 - **Scalability**: event-driven autoscaling with KEDA (HTTP and Service Bus triggers)
 - **Containerization**: Dockerized services deployed to Azure
@@ -41,23 +41,61 @@ I design and build APIs and backend services with **Node.js** and **C#/.NET**, t
 
 ## 🚀 CI/CD: Deployment Made Easy
 
-I build Azure DevOps pipelines that take code from commit to production with minimal manual effort. One standardized pipeline approach covers each workload type:
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=0078D4&center=true&vCenter=true&width=700&lines=Commit+%E2%86%92+Build+%E2%86%92+Test+%E2%86%92+Scan+%E2%86%92+Deploy;Every+test+runs+automatically+on+every+build;Quality+reports+generated+without+manual+effort;One+standard+pipeline+for+Web%2C+API+and+Function+Apps" alt="CI/CD animated banner" />
+</p>
 
-| Workload | What the pipeline does |
-|----------|------------------------|
-| **Azure Web Apps** | Build, test and deploy front-end and web applications to the target environment |
-| **Azure API Apps** | Build, scan, containerize and release APIs with automated quality and security checks |
-| **Azure Function Apps** | Package and deploy serverless functions with the same consistent flow |
+One standardized Azure DevOps pipeline approach covers every workload. Each build runs the full automated test suite and publishes a test and coverage report, so quality is visible on every commit.
 
-**Pipeline highlights**
+### 📊 Workload Overview
+
+| Workload | 🔨 Build & Package | 🧪 Automated Testing | 📑 Reports Generated | 🚢 Deployment |
+|:--|:--|:--|:--|:--|
+| 🌐 **Azure Web Apps** | Install dependencies, build front-end and web applications | Unit and component tests run on every build | Test results and code coverage published to the pipeline | Deployed to the target environment with approval gates |
+| ⚙️ **Azure API Apps** | Build the API, containerize with Docker | Unit and integration tests, plus SonarQube quality analysis | Test results, code coverage and quality gate status | Container image scanned with Trivy, then released |
+| ⚡ **Azure Function Apps** | Package serverless functions | Unit tests for function logic run before packaging | Test results and code coverage published to the pipeline | Deployed using the same consistent flow |
+
+### 🔄 Pipeline Flow
+
+```mermaid
+flowchart LR
+    A[💻 Commit / PR] --> B[🔨 Build]
+    B --> C[🧪 Run All Test Cases]
+    C --> D[📑 Test & Coverage Report]
+    D --> E[🔍 SonarQube + Trivy Scan]
+    E --> F[📧 SendGrid Email Report]
+    F --> G{✅ Passed?}
+    G -- Yes --> H[🚢 Deploy DEV → SQA → UAT → PRD]
+    G -- No --> I[❌ Stop & Notify Team]
+```
+
+### ✅ What Every Pipeline Run Delivers
+
+| Stage | What happens | Outcome |
+|:--|:--|:--|
+| 🧪 **Test** | All unit and integration test cases run automatically | Pass / fail result for every test |
+| 📑 **Report** | Test results and code coverage are generated and published in Azure DevOps | One place to review quality per build |
+| 🔐 **Scan** | Trivy checks container image dependencies for vulnerabilities | Passed / Failed security status |
+| 📧 **Notify** | SendGrid emails the scan and test summary to the team | No need to open pipeline logs |
+| 🚦 **Gate** | Failed tests or scans stop the release | Only verified builds reach deployment |
+
+### 🏅 Pipeline Highlights
 
 - Multi-environment promotion: **DEV → SQA → UAT → PRD**
 - Approval gates before higher environments
-- Trivy container image scanning and SonarQube analysis built into the build stage
-- Automated scan result emails sent through SendGrid
+- Automated test execution with published **test and code coverage reports**
+- Trivy image scanning and SonarQube analysis built into the build stage
+- Automated result emails through SendGrid
 - Infrastructure provisioned with Bicep, so environments stay consistent
 - Build-number-based rollback for fast, safe recovery
 - Reusable YAML templates, so a new service can onboard quickly
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Tests-Automated-success?style=for-the-badge&logo=azuredevops&logoColor=white" />
+  <img src="https://img.shields.io/badge/Coverage-Reported-0078D4?style=for-the-badge&logo=azuredevops&logoColor=white" />
+  <img src="https://img.shields.io/badge/Trivy-Scanned-1904DA?style=for-the-badge&logo=aqua&logoColor=white" />
+  <img src="https://img.shields.io/badge/Reports-Emailed-1A82E2?style=for-the-badge&logo=twilio&logoColor=white" />
+</p>
 
 ---
 
@@ -89,8 +127,8 @@ I'm building a standard, reusable approach so every Azure resource and every pip
 **Standard CI/CD with Azure DevOps Pipelines**
 
 - A shared library of YAML templates for build, test, scan and deploy, so a new service onboards by referencing the templates instead of writing a pipeline from scratch
-- The same stage layout for every workload: **Build → Scan → Deploy DEV → SQA → UAT → PRD**
-- Quality and security gates on every build: SonarQube analysis and Trivy scanning, with results emailed via SendGrid
+- The same stage layout for every workload: **Build → Test → Scan → Deploy DEV → SQA → UAT → PRD**
+- Quality and security gates on every build: automated tests, SonarQube analysis and Trivy scanning, with results emailed via SendGrid
 - Approval checks and environment protections before UAT and production
 - Pull request validation pipelines to catch issues before merge
 - Build-number-based rollback, documented in a release and rollback runbook
