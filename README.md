@@ -12,7 +12,7 @@ I design and build APIs and backend services with **Node.js** and **C#/.NET**, t
 - **Cloud on Azure**: Container Apps, Web Apps, Function Apps, Application Insights, Azure OpenAI and AI Foundry
 - **Infrastructure as Code**: repeatable environments provisioned with Bicep
 - **CI/CD Automation**: Azure DevOps pipelines that make deployment simple and consistent
-- **DevSecOps**: container image scanning with Trivy and code quality gates with SonarQube
+- **DevSecOps**: Trivy container image vulnerability scanning with emailed reports, and SonarQube code quality gates
 - **Scalability**: event-driven autoscaling with KEDA (HTTP and Service Bus triggers)
 - **Containerization**: Dockerized services deployed to Azure
 
@@ -20,32 +20,22 @@ I design and build APIs and backend services with **Node.js** and **C#/.NET**, t
 
 ## 🧰 Tech Stack
 
-**Languages & Frameworks**
-
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=csharp&logoColor=white)
 ![.NET](https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-
-**Databases**
-
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-
-**Cloud & DevOps**
-
 ![Azure](https://img.shields.io/badge/Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
 ![Azure DevOps](https://img.shields.io/badge/Azure_DevOps-0078D7?style=for-the-badge&logo=azuredevops&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Bicep](https://img.shields.io/badge/Bicep-0089D6?style=for-the-badge&logo=microsoftazure&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
-
-**Quality & Security**
-
 ![SonarQube](https://img.shields.io/badge/SonarQube-4E9BCD?style=for-the-badge&logo=sonarqube&logoColor=white)
 ![Trivy](https://img.shields.io/badge/Trivy-1904DA?style=for-the-badge&logo=aqua&logoColor=white)
+![SendGrid](https://img.shields.io/badge/SendGrid-1A82E2?style=for-the-badge&logo=twilio&logoColor=white)
 
 ---
 
@@ -63,10 +53,25 @@ I build Azure DevOps pipelines that take code from commit to production with min
 
 - Multi-environment promotion: **DEV → SQA → UAT → PRD**
 - Approval gates before higher environments
-- Trivy image scanning and SonarQube analysis built into the build stage
+- Trivy container image scanning and SonarQube analysis built into the build stage
+- Automated scan result emails sent through SendGrid
 - Infrastructure provisioned with Bicep, so environments stay consistent
 - Build-number-based rollback for fast, safe recovery
 - Reusable YAML templates, so a new service can onboard quickly
+
+---
+
+## 🔐 Container Image Security Scanning (Trivy + SendGrid)
+
+Every container image is scanned for vulnerabilities before it moves forward in the pipeline.
+
+1. **Build** the Docker image in the Azure DevOps pipeline.
+2. **Scan** the image with **Trivy**, checking OS packages and application dependencies for known vulnerabilities (CVEs).
+3. **Evaluate** the result against the defined severity thresholds and mark the scan as **Passed** or **Failed**.
+4. **Notify** the team by email through **SendGrid** once the scan completes, with the status (Success / Passed / Failed) and the scan report.
+5. **Gate** the release: only images that pass the scan continue to deployment.
+
+This gives the team immediate visibility into the security posture of every image, without anyone having to open the pipeline logs.
 
 ---
 
@@ -85,7 +90,7 @@ I'm building a standard, reusable approach so every Azure resource and every pip
 
 - A shared library of YAML templates for build, test, scan and deploy, so a new service onboards by referencing the templates instead of writing a pipeline from scratch
 - The same stage layout for every workload: **Build → Scan → Deploy DEV → SQA → UAT → PRD**
-- Quality and security gates on every build: SonarQube analysis and Trivy scanning
+- Quality and security gates on every build: SonarQube analysis and Trivy scanning, with results emailed via SendGrid
 - Approval checks and environment protections before UAT and production
 - Pull request validation pipelines to catch issues before merge
 - Build-number-based rollback, documented in a release and rollback runbook
