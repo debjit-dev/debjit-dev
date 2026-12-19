@@ -13,6 +13,7 @@ I design and build APIs and backend services with **Node.js** and **C#/.NET**, t
 - **Infrastructure as Code**: repeatable environments provisioned with Bicep
 - **CI/CD Automation**: Azure DevOps pipelines that build, test, scan and deploy Web, API, Function and Container Apps with minimal manual effort
 - **DevSecOps**: Trivy container image vulnerability scanning with emailed reports, and SonarQube code quality gates
+- **Email Automation**: Gmail-based contact request emails sent in a standard, professional template
 - **Scalability**: event-driven autoscaling with KEDA (HTTP and Service Bus triggers)
 - **Containerization**: Dockerized services deployed to Azure
 
@@ -36,6 +37,7 @@ I design and build APIs and backend services with **Node.js** and **C#/.NET**, t
 ![SonarQube](https://img.shields.io/badge/SonarQube-4E9BCD?style=for-the-badge&logo=sonarqube&logoColor=white)
 ![Trivy](https://img.shields.io/badge/Trivy-1904DA?style=for-the-badge&logo=aqua&logoColor=white)
 ![SendGrid](https://img.shields.io/badge/SendGrid-1A82E2?style=for-the-badge&logo=twilio&logoColor=white)
+![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)
 
 ---
 
@@ -49,27 +51,12 @@ I design and build APIs and backend services with **Node.js** and **C#/.NET**, t
 
 One standard Azure DevOps pipeline approach covers every workload: Web Apps, API Apps, Function Apps and Container Apps. Each build runs all test cases and publishes a test and coverage report.
 
-### 📦 Workloads
-
-**🌐 Azure Web Apps**
-- **Build & Test:** build the app, run unit tests, publish reports
-- **Scan & Report:** test and coverage report
-- **Deploy:** deploy with approval gates
-
-**⚙️ Azure API Apps**
-- **Build & Test:** build, run unit and integration tests, SonarQube analysis
-- **Scan & Report:** Trivy image scan, result emailed via SendGrid
-- **Deploy:** release after the scan passes
-
-**⚡ Azure Function Apps**
-- **Build & Test:** package functions, run unit tests, publish reports
-- **Scan & Report:** test and coverage report
-- **Deploy:** deploy with the same flow
-
-**🐳 Azure Container Apps**
-- **Build & Test:** build the Docker image, run unit tests
-- **Scan & Report:** Trivy image scan for dependency vulnerabilities, Passed / Failed result emailed via SendGrid
-- **Deploy:** deploy the image to Container Apps after the scan passes
+| Workload | Build & Test | Scan & Deploy |
+|:--|:--|:--|
+| 🌐 **Azure Web Apps** | Build the app, run unit tests, publish test and coverage reports | Deploy with approval gates |
+| ⚙️ **Azure API Apps** | Build, run unit and integration tests, SonarQube analysis | Trivy image scan with result emailed via SendGrid, then release after the scan passes |
+| ⚡ **Azure Function Apps** | Package functions, run unit tests, publish test and coverage reports | Deploy with the same flow |
+| 🐳 **Azure Container Apps** | Build the Docker image, run unit tests | Trivy dependency vulnerability scan with Passed / Failed result emailed via SendGrid, then deploy after the scan passes |
 
 ### 🏅 Pipeline Highlights
 
@@ -101,6 +88,17 @@ Every container image, for both API Apps and Container Apps, is scanned for vuln
 5. **Gate** the release: only images that pass the scan continue to deployment.
 
 This gives the team immediate visibility into the security posture of every image, without anyone having to open the pipeline logs.
+
+---
+
+## 📧 Contact Request Emails (Gmail)
+
+I build contact forms that send a clear, professional email through **Gmail** as soon as a user submits a contact request.
+
+- **Instant delivery**: the email is sent automatically when the contact request is submitted
+- **Standard, professional template**: a consistent layout with the sender's name, email, subject and message, so every request looks the same and is easy to read
+- **Reliable and secure**: mail credentials kept in environment variables, never in the code
+- **Reusable**: the same template and sending logic can be dropped into any project
 
 ---
 
