@@ -116,7 +116,7 @@ I'm building a standard, reusable approach so every Azure resource and every pip
 ## 🧩 How I Work
 
 1. **Understand the problem**: identify what is slow, risky or manual.
-2. **Design the solution**: clean APIs, clear data models and simple architecture.
+2. **Standardize the setup**: reusable Bicep modules and pipeline templates so every service is deployed the same way.
 3. **Automate**: CI/CD and Infrastructure as Code instead of manual steps.
 4. **Secure**: security scanning, quality gates, approvals and rollback plans.
 5. **Document**: runbooks and guides so the whole team can operate it.
