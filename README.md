@@ -11,7 +11,7 @@ I design and build APIs and backend services with **Node.js** and **C#/.NET**, t
 - **Backend Development**: REST APIs with Node.js and Express, C#/.NET services, and MongoDB and MySQL data layers
 - **Cloud on Azure**: Container Apps, Web Apps, Function Apps, Application Insights, Azure OpenAI and AI Foundry
 - **Infrastructure as Code**: repeatable environments provisioned with Bicep
-- **CI/CD Automation**: Azure DevOps pipelines that build, test, scan and deploy with minimal manual effort
+- **CI/CD Automation**: Azure DevOps pipelines that build, test, scan and deploy Web, API, Function and Container Apps with minimal manual effort
 - **DevSecOps**: Trivy container image vulnerability scanning with emailed reports, and SonarQube code quality gates
 - **Scalability**: event-driven autoscaling with KEDA (HTTP and Service Bus triggers)
 - **Containerization**: Dockerized services deployed to Azure
@@ -44,23 +44,24 @@ I design and build APIs and backend services with **Node.js** and **C#/.NET**, t
 <p align="center">
   <strong>Commit → Build → Test → Scan → Deploy</strong><br />
   <strong>Every test runs automatically on every build</strong><br />
-  <strong>One standard pipeline for Web, API and Function Apps</strong>
+  <strong>One standard pipeline for Web, API, Function and Container Apps</strong>
 </p>
 
-One standard Azure DevOps pipeline approach covers every workload. Each build runs all test cases and publishes a test and coverage report.
+One standard Azure DevOps pipeline approach covers every workload: Web Apps, API Apps, Function Apps and Container Apps. Each build runs all test cases and publishes a test and coverage report.
 
-| Workload | Build & Test | Deploy |
-|:--|:--|:--|
-| 🌐 **Azure Web Apps** | Build the app, run unit tests, publish reports | Deploy with approval gates |
-| ⚙️ **Azure API Apps** | Build, run unit and integration tests, SonarQube analysis | Trivy image scan, then release |
-| ⚡ **Azure Function Apps** | Package functions, run unit tests, publish reports | Deploy with the same flow |
+| Workload | Build & Test | Scan & Report | Deploy |
+|:--|:--|:--|:--|
+| 🌐 **Azure Web Apps** | Build the app, run unit tests, publish reports | Test and coverage report | Deploy with approval gates |
+| ⚙️ **Azure API Apps** | Build, run unit and integration tests, SonarQube analysis | Trivy image scan, result emailed via SendGrid | Release after the scan passes |
+| ⚡ **Azure Function Apps** | Package functions, run unit tests, publish reports | Test and coverage report | Deploy with the same flow |
+| 🐳 **Azure Container Apps** | Build the Docker image, run unit tests | Trivy image scan for dependency vulnerabilities, Passed / Failed result emailed via SendGrid | Deploy the image to Container Apps after the scan passes |
 
 ### 🏅 Pipeline Highlights
 
 - Multi-environment promotion: **DEV → SQA → UAT → PRD**
 - Approval gates before higher environments
 - Automated tests with test and code coverage reports
-- Trivy image scanning and SonarQube analysis
+- Trivy image scanning for API and Container Apps, plus SonarQube analysis
 - Scan results emailed through SendGrid
 - Build-number-based rollback
 - Reusable YAML templates for quick onboarding
@@ -76,7 +77,7 @@ One standard Azure DevOps pipeline approach covers every workload. Each build ru
 
 ## 🔐 Container Image Security Scanning (Trivy + SendGrid)
 
-Every container image is scanned for vulnerabilities before it moves forward in the pipeline.
+Every container image, for both API Apps and Container Apps, is scanned for vulnerabilities before it moves forward in the pipeline.
 
 1. **Build** the Docker image in the Azure DevOps pipeline.
 2. **Scan** the image with **Trivy**, checking OS packages and application dependencies for known vulnerabilities (CVEs).
@@ -108,7 +109,7 @@ I'm building a standard, reusable approach so every Azure resource and every pip
 - Pull request validation pipelines to catch issues before merge
 - Build-number-based rollback, documented in a release and rollback runbook
 
-**Goal:** a new Web App, API or Function App goes from repository to a secured, monitored Azure environment in a predictable, repeatable way, with no manual portal steps.
+**Goal:** a new Web App, API, Function App or Container App goes from repository to a secured, monitored Azure environment in a predictable, repeatable way, with no manual portal steps.
 
 ---
 
