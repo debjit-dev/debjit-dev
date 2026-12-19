@@ -42,53 +42,28 @@ I design and build APIs and backend services with **Node.js** and **C#/.NET**, t
 ## 🚀 CI/CD: Deployment Made Easy
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=0078D4&center=true&vCenter=true&width=700&lines=Commit+%E2%86%92+Build+%E2%86%92+Test+%E2%86%92+Scan+%E2%86%92+Deploy;Every+test+runs+automatically+on+every+build;Quality+reports+generated+without+manual+effort;One+standard+pipeline+for+Web%2C+API+and+Function+Apps" alt="CI/CD animated banner" />
+  <strong>Commit → Build → Test → Scan → Deploy</strong><br />
+  <strong>Every test runs automatically on every build</strong><br />
+  <strong>One standard pipeline for Web, API and Function Apps</strong>
 </p>
 
-One standardized Azure DevOps pipeline approach covers every workload. Each build runs the full automated test suite and publishes a test and coverage report, so quality is visible on every commit.
+One standard Azure DevOps pipeline approach covers every workload. Each build runs all test cases and publishes a test and coverage report.
 
-### 📊 Workload Overview
-
-| Workload | 🔨 Build & Package | 🧪 Automated Testing | 📑 Reports Generated | 🚢 Deployment |
-|:--|:--|:--|:--|:--|
-| 🌐 **Azure Web Apps** | Install dependencies, build front-end and web applications | Unit and component tests run on every build | Test results and code coverage published to the pipeline | Deployed to the target environment with approval gates |
-| ⚙️ **Azure API Apps** | Build the API, containerize with Docker | Unit and integration tests, plus SonarQube quality analysis | Test results, code coverage and quality gate status | Container image scanned with Trivy, then released |
-| ⚡ **Azure Function Apps** | Package serverless functions | Unit tests for function logic run before packaging | Test results and code coverage published to the pipeline | Deployed using the same consistent flow |
-
-### 🔄 Pipeline Flow
-
-```mermaid
-flowchart LR
-    A[💻 Commit / PR] --> B[🔨 Build]
-    B --> C[🧪 Run All Test Cases]
-    C --> D[📑 Test & Coverage Report]
-    D --> E[🔍 SonarQube + Trivy Scan]
-    E --> F[📧 SendGrid Email Report]
-    F --> G{✅ Passed?}
-    G -- Yes --> H[🚢 Deploy DEV → SQA → UAT → PRD]
-    G -- No --> I[❌ Stop & Notify Team]
-```
-
-### ✅ What Every Pipeline Run Delivers
-
-| Stage | What happens | Outcome |
+| Workload | Build & Test | Deploy |
 |:--|:--|:--|
-| 🧪 **Test** | All unit and integration test cases run automatically | Pass / fail result for every test |
-| 📑 **Report** | Test results and code coverage are generated and published in Azure DevOps | One place to review quality per build |
-| 🔐 **Scan** | Trivy checks container image dependencies for vulnerabilities | Passed / Failed security status |
-| 📧 **Notify** | SendGrid emails the scan and test summary to the team | No need to open pipeline logs |
-| 🚦 **Gate** | Failed tests or scans stop the release | Only verified builds reach deployment |
+| 🌐 **Azure Web Apps** | Build the app, run unit tests, publish reports | Deploy with approval gates |
+| ⚙️ **Azure API Apps** | Build, run unit and integration tests, SonarQube analysis | Trivy image scan, then release |
+| ⚡ **Azure Function Apps** | Package functions, run unit tests, publish reports | Deploy with the same flow |
 
 ### 🏅 Pipeline Highlights
 
 - Multi-environment promotion: **DEV → SQA → UAT → PRD**
 - Approval gates before higher environments
-- Automated test execution with published **test and code coverage reports**
-- Trivy image scanning and SonarQube analysis built into the build stage
-- Automated result emails through SendGrid
-- Infrastructure provisioned with Bicep, so environments stay consistent
-- Build-number-based rollback for fast, safe recovery
-- Reusable YAML templates, so a new service can onboard quickly
+- Automated tests with test and code coverage reports
+- Trivy image scanning and SonarQube analysis
+- Scan results emailed through SendGrid
+- Build-number-based rollback
+- Reusable YAML templates for quick onboarding
 
 <p align="center">
   <img src="https://img.shields.io/badge/Tests-Automated-success?style=for-the-badge&logo=azuredevops&logoColor=white" />
