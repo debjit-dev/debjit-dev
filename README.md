@@ -49,12 +49,27 @@ I design and build APIs and backend services with **Node.js** and **C#/.NET**, t
 
 One standard Azure DevOps pipeline approach covers every workload: Web Apps, API Apps, Function Apps and Container Apps. Each build runs all test cases and publishes a test and coverage report.
 
-| Workload | Build & Test | Scan & Report | Deploy |
-|:--|:--|:--|:--|
-| 🌐 **Azure Web Apps** | Build the app, run unit tests, publish reports | Test and coverage report | Deploy with approval gates |
-| ⚙️ **Azure API Apps** | Build, run unit and integration tests, SonarQube analysis | Trivy image scan, result emailed via SendGrid | Release after the scan passes |
-| ⚡ **Azure Function Apps** | Package functions, run unit tests, publish reports | Test and coverage report | Deploy with the same flow |
-| 🐳 **Azure Container Apps** | Build the Docker image, run unit tests | Trivy image scan for dependency vulnerabilities, Passed / Failed result emailed via SendGrid | Deploy the image to Container Apps after the scan passes |
+### 📦 Workloads
+
+**🌐 Azure Web Apps**
+- **Build & Test:** build the app, run unit tests, publish reports
+- **Scan & Report:** test and coverage report
+- **Deploy:** deploy with approval gates
+
+**⚙️ Azure API Apps**
+- **Build & Test:** build, run unit and integration tests, SonarQube analysis
+- **Scan & Report:** Trivy image scan, result emailed via SendGrid
+- **Deploy:** release after the scan passes
+
+**⚡ Azure Function Apps**
+- **Build & Test:** package functions, run unit tests, publish reports
+- **Scan & Report:** test and coverage report
+- **Deploy:** deploy with the same flow
+
+**🐳 Azure Container Apps**
+- **Build & Test:** build the Docker image, run unit tests
+- **Scan & Report:** Trivy image scan for dependency vulnerabilities, Passed / Failed result emailed via SendGrid
+- **Deploy:** deploy the image to Container Apps after the scan passes
 
 ### 🏅 Pipeline Highlights
 
@@ -91,23 +106,20 @@ This gives the team immediate visibility into the security posture of every imag
 
 ## 🏗️ Currently Working On: Standardizing Azure Deployments
 
-I'm building a standard, reusable approach so every Azure resource and every pipeline is deployed the same way, regardless of the team or project.
+I'm building a standard, reusable way to deploy every Azure resource and pipeline the same way, across every team and project.
 
-**Standard Azure resource provisioning (Bicep)**
+**Azure resources (Bicep)**
 
-- Reusable Bicep modules for common resources: Resource Groups, Web Apps, Function Apps, Container Apps, Application Insights, Azure OpenAI and AI Foundry
+- Reusable Bicep modules for Resource Groups, Web Apps, Function Apps, Container Apps, Application Insights, Azure OpenAI and AI Foundry
 - One parameter file per environment (`dev`, `sqa`, `uat`, `prd`), so the same template deploys everywhere with only the values changing
-- Consistent naming conventions, tagging and region standards across all resources
-- Secrets and environment settings managed through Key Vault and variable groups, not hard-coded values
+- Consistent naming, tagging and region standards, with secrets kept in Key Vault and variable groups instead of hard-coded values
 
-**Standard CI/CD with Azure DevOps Pipelines**
+**CI/CD (Azure DevOps Pipelines)**
 
-- A shared library of YAML templates for build, test, scan and deploy, so a new service onboards by referencing the templates instead of writing a pipeline from scratch
-- The same stage layout for every workload: **Build → Test → Scan → Deploy DEV → SQA → UAT → PRD**
-- Quality and security gates on every build: automated tests, SonarQube analysis and Trivy scanning, with results emailed via SendGrid
-- Approval checks and environment protections before UAT and production
-- Pull request validation pipelines to catch issues before merge
-- Build-number-based rollback, documented in a release and rollback runbook
+- Shared YAML templates for build, test, scan and deploy, so a new service onboards by referencing them instead of writing a pipeline from scratch
+- Same stage layout for every workload: **Build → Test → Scan → Deploy DEV → SQA → UAT → PRD**
+- Quality and security gates on every build: automated tests, SonarQube and Trivy scanning, with results emailed via SendGrid
+- Approval checks before UAT and production, pull request validation before merge, and build-number-based rollback documented in a runbook
 
 **Goal:** a new Web App, API, Function App or Container App goes from repository to a secured, monitored Azure environment in a predictable, repeatable way, with no manual portal steps.
 
@@ -135,11 +147,11 @@ I'm building a standard, reusable approach so every Azure resource and every pip
 
 ---
 
-## 🌱 Also Learning
+## 🎯 Current Focus
 
-- Preparing for **SC-900** (Security, Compliance, and Identity Fundamentals)
-- Going deeper on **Node.js** backend architecture and API design
-- Exploring **AI on Azure** and how to deploy it safely
+- **Node.js backend**: API design, application structure and building scalable, maintainable services
+- **Microsoft Azure**: deploying, securing and monitoring applications on Azure
+- **SC-900 exam**: preparing for Microsoft Security, Compliance, and Identity Fundamentals
 
 ---
 
