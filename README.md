@@ -1,57 +1,127 @@
-# Hi, I'm Developer 👋
+# Hi, I'm Debjit 👋
 
-**Node.js & C#/.NET backend developer who turns messy, manual problems into reliable, scalable solutions on Microsoft Azure.**
+### Backend Developer | Node.js · C# / .NET | Microsoft Azure
 
-I build APIs and backend services with Node.js and C#/.NET, and I ship them on Microsoft Azure with automated pipelines, security scanning, and sensible rollback plans.
+I design and build APIs and backend services with **Node.js** and **C#/.NET**, then ship them to **Microsoft Azure** through automated, secure and repeatable pipelines. I turn manual, error-prone processes into reliable, scalable solutions.
 
 ---
 
-## 🛠️ What I work on
+## 🛠️ What I Do
 
-- 🟢 **Node.js backends**: REST APIs with Express, MongoDB data layers, and MERN stack projects
-- ☁️ **Azure**: Container Apps, Application Insights, Azure OpenAI, and AI Foundry
-- 🏗️ **Infrastructure as Code**: environments provisioned with **Bicep**
-- 🔄 **CI/CD**: multi-environment pipelines (DEV → SQA → UAT → PRD) in **Azure DevOps** with approval gates and build-number-based rollback
-- 🔐 **DevSecOps**: container image scanning with **Trivy** and code quality checks with **SonarQube**
-- 📈 **Scalability**: event-driven autoscaling with **KEDA** (HTTP and Service Bus triggers)
-- 🐳 **Docker**: containerized services deployed to Azure
+- **Backend Development**: REST APIs with Node.js and Express, C#/.NET services, and MongoDB and MySQL data layers
+- **Cloud on Azure**: Container Apps, Web Apps, Function Apps, Application Insights, Azure OpenAI and AI Foundry
+- **Infrastructure as Code**: repeatable environments provisioned with Bicep
+- **CI/CD Automation**: Azure DevOps pipelines that make deployment simple and consistent
+- **DevSecOps**: container image scanning with Trivy and code quality gates with SonarQube
+- **Scalability**: event-driven autoscaling with KEDA (HTTP and Service Bus triggers)
+- **Containerization**: Dockerized services deployed to Azure
+
+---
 
 ## 🧰 Tech Stack
+
+**Languages & Frameworks**
 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=csharp&logoColor=white)
 ![.NET](https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+
+**Databases**
+
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+
+**Cloud & DevOps**
+
 ![Azure](https://img.shields.io/badge/Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
 ![Azure DevOps](https://img.shields.io/badge/Azure_DevOps-0078D7?style=for-the-badge&logo=azuredevops&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Bicep](https://img.shields.io/badge/Bicep-0089D6?style=for-the-badge&logo=microsoftazure&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
+
+**Quality & Security**
+
 ![SonarQube](https://img.shields.io/badge/SonarQube-4E9BCD?style=for-the-badge&logo=sonarqube&logoColor=white)
 ![Trivy](https://img.shields.io/badge/Trivy-1904DA?style=for-the-badge&logo=aqua&logoColor=white)
 
-## 🧩 How I solve problems
+---
 
-1. **Understand the pain**: what's slow, risky, or manual?
-2. **Design the solution**: clean APIs, clear data models, and simple architecture.
-3. **Automate it**: CI/CD and Infrastructure as Code instead of click-ops.
-4. **Make it safe**: security scanning, quality gates, approvals, and rollback plans.
-5. **Document it**: runbooks and guides so the whole team can use it.
+## 🚀 CI/CD: Deployment Made Easy
+
+I build Azure DevOps pipelines that take code from commit to production with minimal manual effort. One standardized pipeline approach covers each workload type:
+
+| Workload | What the pipeline does |
+|----------|------------------------|
+| **Azure Web Apps** | Build, test and deploy front-end and web applications to the target environment |
+| **Azure API Apps** | Build, scan, containerize and release APIs with automated quality and security checks |
+| **Azure Function Apps** | Package and deploy serverless functions with the same consistent flow |
+
+**Pipeline highlights**
+
+- Multi-environment promotion: **DEV → SQA → UAT → PRD**
+- Approval gates before higher environments
+- Trivy image scanning and SonarQube analysis built into the build stage
+- Infrastructure provisioned with Bicep, so environments stay consistent
+- Build-number-based rollback for fast, safe recovery
+- Reusable YAML templates, so a new service can onboard quickly
+
+---
+
+## 🏗️ Currently Working On: Standardizing Azure Deployments
+
+I'm building a standard, reusable approach so every Azure resource and every pipeline is deployed the same way, regardless of the team or project.
+
+**Standard Azure resource provisioning (Bicep)**
+
+- Reusable Bicep modules for common resources: Resource Groups, Web Apps, Function Apps, Container Apps, Application Insights, Azure OpenAI and AI Foundry
+- One parameter file per environment (`dev`, `sqa`, `uat`, `prd`), so the same template deploys everywhere with only the values changing
+- Consistent naming conventions, tagging and region standards across all resources
+- Secrets and environment settings managed through Key Vault and variable groups, not hard-coded values
+
+**Standard CI/CD with Azure DevOps Pipelines**
+
+- A shared library of YAML templates for build, test, scan and deploy, so a new service onboards by referencing the templates instead of writing a pipeline from scratch
+- The same stage layout for every workload: **Build → Scan → Deploy DEV → SQA → UAT → PRD**
+- Quality and security gates on every build: SonarQube analysis and Trivy scanning
+- Approval checks and environment protections before UAT and production
+- Pull request validation pipelines to catch issues before merge
+- Build-number-based rollback, documented in a release and rollback runbook
+
+**Goal:** a new Web App, API or Function App goes from repository to a secured, monitored Azure environment in a predictable, repeatable way, with no manual portal steps.
+
+---
+
+## 🧩 How I Work
+
+1. **Understand the problem**: identify what is slow, risky or manual.
+2. **Design the solution**: clean APIs, clear data models and simple architecture.
+3. **Automate**: CI/CD and Infrastructure as Code instead of manual steps.
+4. **Secure**: security scanning, quality gates, approvals and rollback plans.
+5. **Document**: runbooks and guides so the whole team can operate it.
+
+---
 
 ## 🎓 Certifications
 
-- ✅ **AZ-900**: Microsoft Azure Fundamentals
-- ✅ **DP-900**: Microsoft Azure Data Fundamentals
-- ✅ **AI-900**: Microsoft Azure AI Fundamentals
-- 📚 **GH-900**: GitHub Foundations (in progress)
+| Certification | Status |
+|---------------|--------|
+| AZ-900: Microsoft Azure Fundamentals | ✅ Completed |
+| DP-900: Microsoft Azure Data Fundamentals | ✅ Completed |
+| AI-900: Microsoft Azure AI Fundamentals | ✅ Completed |
+| GH-900: GitHub Foundations | ✅ Completed |
+| SC-900: Security, Compliance, and Identity Fundamentals | 📚 In progress |
 
-## 🌱 Currently
+---
 
-- 🤖 Exploring **AI on Azure** and how to deploy it safely
-- 🟢 Going deeper on **Node.js** backend architecture and API design
+## 🌱 Also Learning
 
-> 💡 *"Good engineering is making the hard thing boring and repeatable."*
+- Preparing for **SC-900** (Security, Compliance, and Identity Fundamentals)
+- Going deeper on **Node.js** backend architecture and API design
+- Exploring **AI on Azure** and how to deploy it safely
+
+---
+
+> *"Good engineering is making the hard thing boring and repeatable."*
